@@ -1,0 +1,22 @@
+{
+  "stations": [
+    "A",
+    "B",
+    "C"
+  ],
+  "groups": [
+    0,
+    0,
+    1
+  ],
+  "ops": [
+    "reserve",
+    "cancel",
+    "seal",
+    "restore"
+  ],
+  "generations": [
+    1,
+    2
+  ]
+}
