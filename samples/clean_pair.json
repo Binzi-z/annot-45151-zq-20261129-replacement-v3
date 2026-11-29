@@ -1,0 +1,76 @@
+{
+  "stations": ["A", "B"],
+  "groups": {"A": 0, "B": 1},
+  "ops": ["reserve", "cancel", "seal", "restore"],
+  "generations": [1, 2],
+  "records": [
+    {
+      "id": "r-a1",
+      "kind": "reserve",
+      "station": "A",
+      "session": "sess-alpha",
+      "group": 0,
+      "generation": 1,
+      "source": "allocator-shared",
+      "tag": "tag-common",
+      "seq": 1,
+      "request": "req-a1"
+    },
+    {
+      "id": "s-a1",
+      "kind": "seal",
+      "station": "A",
+      "session": "sess-alpha",
+      "group": 0,
+      "generation": 1,
+      "source": "allocator-shared",
+      "tag": "tag-common",
+      "seq": 2,
+      "seal": "seal-001",
+      "verified": true,
+      "request": "req-a1"
+    },
+    {
+      "id": "r-b1",
+      "kind": "reserve",
+      "station": "B",
+      "session": "sess-beta",
+      "group": 1,
+      "generation": 2,
+      "source": "allocator-shared",
+      "tag": "tag-common",
+      "seq": 3,
+      "request": "req-b1"
+    },
+    {
+      "id": "s-b1",
+      "kind": "seal",
+      "station": "B",
+      "session": "sess-beta",
+      "group": 1,
+      "generation": 2,
+      "source": "allocator-shared",
+      "tag": "tag-common",
+      "seq": 4,
+      "seal": "seal-002",
+      "verified": true,
+      "request": "req-b1"
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cp-a1",
+      "after_seq": 2,
+      "request_binding": "req-a1",
+      "visible": {"state": "consumed", "seal": "seal-001"},
+      "published": true
+    },
+    {
+      "id": "cp-b1",
+      "after_seq": 4,
+      "request_binding": "req-b1",
+      "visible": {"state": "consumed", "seal": "seal-002"},
+      "published": true
+    }
+  ]
+}
